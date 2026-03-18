@@ -1,15 +1,6 @@
 import * as z from "zod";
 
-export type ProductFormValues = {
-  name: string;
-  description: string;
-  category: string;
-  brand: string;
-  retailPrice: number;
-  wholesalePrice: number;
-  countInStock: number;
-  images: { value: string }[];
-};
+
 
 export const productSchema = z.object({
   name: z.string().min(3, { message: "Product name is required." }),
@@ -29,12 +20,7 @@ export const productSchema = z.object({
 
   images: z
     .array(z.object({ value: z.string().url() }))
-    .min(1, { message: "At least one image is required." })
-    .or(
-      z
-        .array(z.string().url())
-        .min(1, { message: "At least one image is required." })
-    ),
+    .min(1, { message: "At least one image is required." }),
 });
 
 export const addressSchema = z.object({
@@ -57,4 +43,5 @@ export const profileSchema = z.object({
 
 export type AddressFormValues = z.infer<typeof addressSchema>;
 export type ProductSchema = z.infer<typeof productSchema>;
+export type ProductFormValues = z.infer<typeof productSchema>;
 export type ProfileFormValues = z.infer<typeof profileSchema>;

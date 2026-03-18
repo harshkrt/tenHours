@@ -1,25 +1,11 @@
 import { useState, useEffect } from 'react';
 import ProductCard from '@/components/shared/ProductCard';
 import API from '@/api/axiosConfig';
-// import { IProduct } from '../../../../server/src/models/product.model';
+import { IProduct } from '@/types';
 import { Loader2 } from 'lucide-react';
 
-// For simplicity, let's redefine the interface here
-interface Product {
-  _id: string;
-  name: string;
-  description: string;
-  images: string[];
-  retailPrice: number;
-  wholesalePrice: number;
-  rating: number;
-  numReviews: number;
-  countInStock: number;
-}
-
-
 const Products = () => {
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<IProduct[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

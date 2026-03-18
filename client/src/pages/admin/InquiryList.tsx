@@ -70,8 +70,7 @@ const InquiryList = () => {
   }, [fetchInquiries]);
 
   const handleStatusUpdate = async (inquiryId: string, userId: string, newStatus: 'approved' | 'rejected') => {
-    setInquiries(currentInquiries => currentInquiries.map(inq => inq._id === inquiryId ? {...inq, status: newStatus } : inq ));
-
+    setUpdatingInquiryId(inquiryId);
     try {
         await API.put(`/inquiries/${inquiryId}`, { status: newStatus });
 
@@ -79,10 +78,12 @@ const InquiryList = () => {
             await API.put(`/users/${userId}`, { role: 'wholesaler' });
         }
 
+        setInquiries(currentInquiries => currentInquiries.map(inq => inq._id === inquiryId ? {...inq, status: newStatus } : inq ));
         toast({title: "Success", description: `Inquiry has been ${newStatus}. User role updated of approved`});
     } catch (error) {
         toast({variant: "destructive", title: "Update failed", description: getErrorMessage(error)});
-        fetchInquiries();
+    } finally {
+        setUpdatingInquiryId(null);
     }
   }
 

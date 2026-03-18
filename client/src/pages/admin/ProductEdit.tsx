@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import API from '@/api/axiosConfig';
-import type { UseFormReturn } from 'react-hook-form';
+
 
 import { productSchema, ProductFormValues } from '@/lib/validators';
 import { useToast } from "@/hooks/use-toast";
@@ -26,8 +26,8 @@ const ProductEdit = () => {
     const [loading, setLoading] = useState(isEditMode);
 
 
-    const form: UseFormReturn<ProductFormValues> = useForm<ProductFormValues>({
-        resolver: zodResolver(productSchema),
+    const form = useForm<ProductFormValues>({
+        resolver: zodResolver(productSchema) as any,
         defaultValues: {
             name: '',
             description: '',
