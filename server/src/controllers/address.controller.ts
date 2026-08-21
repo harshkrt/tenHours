@@ -31,7 +31,9 @@ export const updateAddress = asyncHandler(async (req: Request, res: Response) =>
     const user = await User.findById(req.user!._id);
 
     if (user) {
-        const address = user.shippingAddresses?.id(req.params.addressId);
+        const address = user.shippingAddresses?.find(
+            address => address._id?.toString() === req.params.addressId
+        );
         
     }
 });
@@ -41,7 +43,10 @@ export const deleteAddress = asyncHandler(async (req: Request, res: Response) =>
     const user = await User.findById(req.user!._id);
 
        if (user) {
-        user.shippingAddresses?.id(req.params.addressId)?.deleteOne(); // Mongoose array method
+        const addressIndex = user.shippingAddresses?.findIndex(
+            address => address._id?.toString() === req.params.addressId
+        ) ?? -1;
+        if (addressIndex !== -1) user.shippingAddresses!.splice(addressIndex, 1);
         const updatedUser = await user.save();
         res.json(updatedUser.shippingAddresses);
      } else {
