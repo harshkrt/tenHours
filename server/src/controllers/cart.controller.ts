@@ -2,9 +2,6 @@ import asyncHandler from 'express-async-handler';
 import Cart from '../models/cart.model';
 import Product from '../models/product.model';
 
-// @desc    Get user's cart
-// @route   GET /api/cart
-// @access  Private
 export const getCart = asyncHandler(async (req, res) => {
     const cart = await Cart.findOne({ user: req.user!._id });
     if (cart) {
@@ -15,9 +12,17 @@ export const getCart = asyncHandler(async (req, res) => {
     }
 });
 
-// @desc    Add or update item in cart
-// @route   POST /api/cart
-// @access  Privatea
+export const clearCart = asyncHandler(async (req, res) => {
+    const cart = await Cart.findOne({ user: req.user!._id });
+    if (cart) {
+        cart.items = [];
+        await cart.save();
+        res.json(cart);
+    } else {
+        res.json({ user: req.user!._id, items: [] });
+    }
+});
+
 export const addItemToCart = asyncHandler(async (req, res) => {
     const { productId, qty, price, name, image } = req.body;
     let cart = await Cart.findOne({ user: req.user!._id });
@@ -41,9 +46,6 @@ export const addItemToCart = asyncHandler(async (req, res) => {
     res.status(201).json(cart);
 });
 
-// @desc    Remove item from cart
-// @route   DELETE /api/cart/:productId
-// @access  Private
 export const removeItemFromCart = asyncHandler(async (req, res) => {
     let cart = await Cart.findOne({ user: req.user!._id });
     if (cart) {
@@ -56,10 +58,6 @@ export const removeItemFromCart = asyncHandler(async (req, res) => {
     }
 });
 
-// HERE IS THE MERGE LOGIC
-// @desc    Merge guest cart with user cart
-// @route   POST /api/cart/merge
-// @access  Private
 export const mergeCart = asyncHandler(async (req, res) => {
     const { guestCartItems } = req.body; // Expect an array of cart items
     let userCart = await Cart.findOne({ user: req.user!._id });
@@ -72,9 +70,6 @@ export const mergeCart = asyncHandler(async (req, res) => {
     for (const guestItem of guestCartItems) {
         const existItem = userCart.items.find(item => item.product.toString() === guestItem._id);
         if (existItem) {
-            // If item exists in user's DB cart, you can decide on merge logic
-            // e.g., increase quantity, or use the guest's quantity.
-            // Let's use guest quantity for simplicity.
             existItem.qty = guestItem.qty;
         } else {
             userCart.items.push({ 

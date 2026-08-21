@@ -1,10 +1,11 @@
 import express from 'express';
-import { 
-    getCart, 
-    addItemToCart, 
-    removeItemFromCart, 
+import {
+    getCart,
+    addItemToCart,
+    removeItemFromCart,
     mergeCart,
-    updateCartItem
+    updateCartItem,
+    clearCart
 } from '../controllers/cart.controller';
 import { authMiddleware } from '../middleware/auth.middleware';
 
@@ -14,7 +15,8 @@ router.use(authMiddleware);
 
 router.route('/')
     .get(getCart)
-    .post(addItemToCart);
+    .post(addItemToCart)
+    .delete(clearCart);
 
 router.post('/merge', mergeCart);
 

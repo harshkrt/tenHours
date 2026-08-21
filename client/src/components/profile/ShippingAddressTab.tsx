@@ -26,59 +26,9 @@ const ShippingAddressTab = () => {
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null);
 
-    // const fetchUserAddresses = useCallback(() => {
-        // Only fetch if addresses haven't been loaded yet or a refresh is needed.
-    //     if (status === 'idle') {
-    //         dispatch(fetchAddresses());
-    //     }
-    // }, [dispatch, status]);
-    
-    // useEffect(() => {
-    //     fetchUserAddresses();
-    // }, [fetchUserAddresses]);
-
     useEffect(() => {
         dispatch(fetchAddresses());
     }, [dispatch]);
-    
-    // if (addressStatus === 'loading') {
-    //     return (
-    //         <Card>
-    //             <CardHeader>...</CardHeader>
-    //             <CardContent>
-    //                 <div className="flex justify-center p-8"><Loader2 className="h-8 w-8 animate-spin"/></div>
-    //             </CardContent>
-    //         </Card>
-    //     );
-    // }
-
-    // if (addressStatus === 'succeeded') {
-    //     return (
-    //         <Card>
-    //       <CardHeader>...</CardHeader>
-    //       <CardContent>
-    //         {addresses.length === 0 ? (
-    //             <div className="text-center text-muted-foreground p-8 ...">
-    //                 You have no saved addresses.
-    //             </div>
-    //         ) : (
-    //             <div className="space-y-4">
-    //               {addresses.map(addr => (
-    //                   <div key={addr._id}> {/* Your address list item JSX */} </div>
-    //               ))}
-    //             </div>
-    //         )}
-    //       </CardContent>
-    //       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-    //           {/* ... Your Dialog with the AddressForm ... */}
-    //       </Dialog>
-    //     </Card>
-    //     );
-    // }
-
-    // if(addressStatus === 'failed') {
-    //     return <p className="text-destructive">Could not load addresses.</p>
-    // }
 
     // --- Handlers for opening the form dialog ---
     const handleAddNew = () => {
@@ -177,7 +127,5 @@ const ShippingAddressTab = () => {
             </Dialog>
         </Card>
     );
-
-    return null;
 };
 export default ShippingAddressTab;

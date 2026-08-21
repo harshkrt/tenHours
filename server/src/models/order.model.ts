@@ -36,6 +36,7 @@ export interface IOrder<TUser = mongoose.Types.ObjectId> extends Document {
   paidAt?: Date;
   isDelivered: boolean;
   deliveredAt?: Date;
+  trackingNumber?: string;
 }
 
 const OrderSchema: Schema<IOrder> = new Schema({
@@ -80,7 +81,8 @@ const OrderSchema: Schema<IOrder> = new Schema({
   isPaid: { type: Boolean, required: true, default: false },
   paidAt: { type: Date },
   isDelivered: { type: Boolean, required: true, default: false },
-  deliveredAt: { type: Date }
+  deliveredAt: { type: Date },
+  trackingNumber: { type: String },
 }, {
   timestamps: true
 });

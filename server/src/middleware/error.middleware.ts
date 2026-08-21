@@ -8,14 +8,16 @@ export const notFound = (req: Request, res: Response, next: NextFunction) => {
 };
 
 // A centralized error handler
-export const errorHandler = (err: Error, req: Request, res: Response, next: NextFunction) => {
+export const errorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
   // Sometimes errors have a status code, if not, default to 500
   const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
   res.status(statusCode);
+  
+  const message = err?.message || err?.error?.description || 'Internal Server Error';
 
   res.json({
-    message: err.message,
+    message,
     // Provide stack trace only in development environment for security reasons
-    stack: process.env.NODE_ENV === 'production' ? '🥞' : err.stack,
+    stack: process.env.NODE_ENV === 'production' ? '🥞' : (err?.stack || null),
   });
 };

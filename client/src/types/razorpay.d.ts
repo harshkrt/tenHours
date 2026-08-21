@@ -30,14 +30,16 @@ export interface RazorpayOptions {
 export interface RazorpayInstance {
   open(): void;
   on(event: 'payment.failed', callback: (response: {
-    code: number;
-    description: string;
-    source: string;
-    step: string;
-    reason: string;
-    metadata: {
-        order_id: string;
-        payment_id: string;
+    error: {
+      code: string;
+      description: string;
+      source: string;
+      step: string;
+      reason: string;
+      metadata: {
+          order_id: string;
+          payment_id: string;
+      }
     }
   }) => void): void;
 }

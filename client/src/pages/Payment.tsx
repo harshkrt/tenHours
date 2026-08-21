@@ -32,8 +32,8 @@ const Payment = () => {
                     <form onSubmit={submitHandler}>
                         <RadioGroup defaultValue={paymentMethod} onValueChange={setPaymentMethod} className="space-y-4">
                             <div className="flex items-center space-x-2 border p-4 rounded-lg">
-                                <RadioGroupItem value="Cashfree" id="cashfree" />
-                                <Label htmlFor="cashfree" className="text-lg">Cashfree (Cards, UPI, Netbanking)</Label>
+                                <RadioGroupItem value="Razorpay" id="razorpay" />
+                                <Label htmlFor="razorpay" className="text-lg">Razorpay (Cards, UPI, Netbanking)</Label>
                             </div>
                             {/* You could add more options like "Cash on Delivery" here */}
                         </RadioGroup>

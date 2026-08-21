@@ -24,7 +24,8 @@
         "./src/*"
       ]
     },
-     "typeRoots": [
+    "ignoreDeprecations": "5.0",
+    "typeRoots": [
       "./node_modules/@types",
       "./src/types"
     ]

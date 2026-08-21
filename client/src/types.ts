@@ -81,27 +81,29 @@ export interface IAddress {
 }
 
 export interface IPaymentResult {
-  _id: string;
-  orderId: string;
-  signature: string;
+  id: string;
+  orderId?: string;
+  signature?: string;
   status: string;
+  provider: string;
 }
 export interface IOrder {
   _id: string;
   user: PopulatedUser;
   orderItems: CartItem[];
-  shippingAddress: IAddress;      
-  paymentMethod: string;         
+  shippingAddress: IAddress;
+  paymentMethod: string;
   paymentResult?: IPaymentResult;
   itemsPrice: number;
   taxPrice: number;
   shippingPrice: number;
   totalPrice: number;
-  orderStatus: 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled'; 
+  orderStatus: 'Pending' | 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled';
   isPaid: boolean;
   paidAt?: string;                 
-  isDelivered: boolean;  
-  deliveredAt?: string;           
-  createdAt: string;           
-  updatedAt: string; 
+  isDelivered: boolean;
+  deliveredAt?: string;
+  trackingNumber?: string;
+  createdAt: string;
+  updatedAt: string;
 }

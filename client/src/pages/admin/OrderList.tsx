@@ -12,14 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Loader2, Eye } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-// import {
-//   DropdownMenu,
-//   DropdownMenuContent,
-//   DropdownMenuItem,
-//   DropdownMenuLabel,
-//   DropdownMenuTrigger,
-// } from '@/components/ui/dropdown-menu';
-import { useToast } from "../../hooks/use-toast"; // Adjust the path if your toast utility is named differently
+import { useToast } from "../../hooks/use-toast";
 interface Order {
   _id: string;
   user: {
@@ -108,7 +101,7 @@ const OrderList = () => {
               </TableCell>
               <TableCell className="text-right">${order.totalPrice.toFixed(2)}</TableCell>
               <TableCell className="text-center">
-                  <Button variant="ghost" size="sm" onClick={() => navigate(`/order/${order._id}`)}>
+                  <Button variant="ghost" size="sm" onClick={() => navigate(`/admin/orders/${order._id}`)}>
                     <Eye className="h-4 w-4 mr-2"/>
                     View Details
                   </Button>

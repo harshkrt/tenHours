@@ -1,12 +1,13 @@
 import { OAuth2Client } from 'google-auth-library';
-import otpGenerator from 'otp-generator';
 import crypto from 'crypto';
 import { Request, Response } from 'express';
 import asyncHandler from 'express-async-handler';
-import {sendOTPEmail} from '../utils/email.util';
+import { sendPasswordResetEmail } from '../utils/email.util';
 import User from '../models/user.model';
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const generateToken = (id: string) => {
     return jwt.sign({ id }, process.env.JWT_SECRET as string, {
@@ -16,81 +17,33 @@ const generateToken = (id: string) => {
 
 export const registerUser = asyncHandler(async (req, res) => {
     const { name, email, password } = req.body;
-    const userExists = await User.findOne({ email});
 
-    if (userExists && userExists.isVerified) {
+    if (!email || !EMAIL_REGEX.test(email)) {
+        res.status(400);
+        throw new Error('Please provide a valid email address.');
+    }
+    if (!password || password.length < 8) {
+        res.status(400);
+        throw new Error('Password must be at least 8 characters long.');
+    }
+
+    const userExists = await User.findOne({ email });
+
+    if (userExists) {
         res.status(400);
         throw new Error('User already exists');
     }
 
-    const otp = otpGenerator.generate(6, {upperCaseAlphabets: false, specialChars: false, lowerCaseAlphabets: false});
-    const otpExpires = new Date(Date.now() + 10 * 60 * 1000);
+    const user = await User.create({ name, email, password });
 
- let user;
-  if (userExists) {
-      user = userExists;
-      user.name = name;
-      user.password = password;
-      user.otp = otp;
-      user.otpExpires = otpExpires;
-      user.otpAttempts = 0;
-  } else {
-      user = new User({ name, email, password, otp, otpExpires, otpAttempts: 0 });
-  }
-
-  await user.save();
-  await sendOTPEmail(email, name, otp);
-  
-  res.status(200).json({ message: 'OTP sent to your email. Please verify.', email });
-});
-
-export const verifyOtp = asyncHandler(async (req, res) => {
-    const { email, otp } = req.body;
-    const user = await User.findOne({ email });
-
-    if (!user) { res.status(404); throw new Error('User not found.'); }
-    if (
-        user.otp !== otp ||
-        !user.otpExpires ||
-        user.otpExpires < new Date()
-    ) {
-        res.status(400); throw new Error('Invalid or expired OTP.');
-    }
-    
-    user.isVerified = true;
-    user.otp = null;
-    user.otpExpires = null;
-    user.otpAttempts = 0;
-    await user.save();
-    
-    res.status(200).json({
-        _id: user.id, name: user.name, email: user.email,
-        role: user.role, token: generateToken(user.id),
+    res.status(201).json({
+        _id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        token: generateToken(user.id),
     });
 });
-
-export const resendOtp = asyncHandler(async (req, res) => {
-    const { email } = req.body;
-    const user = await User.findOne({ email });
-
-    if (!user) { res.status(404); throw new Error('User not found.'); }
-    if (user.isVerified) { res.status(400); throw new Error('User is already verified.'); }
-    if (user.otpAttempts >= 3) {
-        res.status(429);
-        throw new Error('You have reached the maximum number of OTP attempts. Please try again later.');
-    }
-    
-    const otp = otpGenerator.generate(6, { upperCaseAlphabets: false, specialChars: false, lowerCaseAlphabets: false });
-    user.otp = otp;
-    user.otpExpires = new Date(Date.now() + 10 * 60 * 1000);
-    user.otpAttempts += 1;
-    
-    await user.save();
-    await sendOTPEmail(email, user.name, otp);
-    
-    res.status(200).json({ message: 'A new OTP has been sent to your email.' });
-});
-
 
 export const loginUser = asyncHandler(async (req: Request, res: Response) => {
     const { email, password } = req.body;
@@ -100,7 +53,7 @@ export const loginUser = asyncHandler(async (req: Request, res: Response) => {
         res.status(403);
         throw new Error('Your account has been deactivated. Please contact support.');
     }
-    
+
     if (user && (await bcrypt.compare(password, user.password as string))) {
         res.json({
             _id: user.id,
@@ -113,6 +66,54 @@ export const loginUser = asyncHandler(async (req: Request, res: Response) => {
         res.status(401);
         throw new Error('Invalid email or password');
     }
+});
+
+export const forgotPassword = asyncHandler(async (req: Request, res: Response) => {
+    const { email } = req.body;
+    const user = await User.findOne({ email });
+
+    // Always respond with the same message so we don't leak which emails are registered.
+    if (user) {
+        const resetToken = crypto.randomBytes(32).toString('hex');
+        const hashedToken = crypto.createHash('sha256').update(resetToken).digest('hex');
+
+        user.resetPasswordToken = hashedToken;
+        user.resetPasswordExpires = new Date(Date.now() + 30 * 60 * 1000);
+        await user.save();
+
+        const resetUrl = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
+        await sendPasswordResetEmail(user.email, user.name, resetUrl);
+    }
+
+    res.status(200).json({ message: 'If an account with that email exists, a password reset link has been sent.' });
+});
+
+export const resetPassword = asyncHandler(async (req: Request, res: Response) => {
+    const { token } = req.params;
+    const { password } = req.body;
+
+    if (!password || password.length < 8) {
+        res.status(400);
+        throw new Error('Password must be at least 8 characters long.');
+    }
+
+    const hashedToken = crypto.createHash('sha256').update(token).digest('hex');
+    const user = await User.findOne({
+        resetPasswordToken: hashedToken,
+        resetPasswordExpires: { $gt: new Date() },
+    });
+
+    if (!user) {
+        res.status(400);
+        throw new Error('This password reset link is invalid or has expired.');
+    }
+
+    user.password = password;
+    user.resetPasswordToken = null;
+    user.resetPasswordExpires = null;
+    await user.save();
+
+    res.status(200).json({ message: 'Your password has been reset successfully. Please log in.' });
 });
 
 // OAuth2 client for Google Sign-In

@@ -21,10 +21,8 @@ export interface IUser extends Document {
   role: "customer" | "wholesaler" | "admin";
   isActive: boolean;
   shippingAddresses?: IShippingAddress[];
-  isVerified: boolean;
-  otp: string | null;
-  otpExpires: Date | null;
-  otpAttempts: number;
+  resetPasswordToken: string | null;
+  resetPasswordExpires: Date | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -68,10 +66,8 @@ const UserSchema: Schema<IUser> = new Schema(
         phone: { type: String, default: "" },
       },
     ],
-    isVerified: { type: Boolean, default: false },
-    otp: { type: String, default: null },
-    otpExpires: { type: Date, default: null },
-    otpAttempts: { type: Number, default: 0 },
+    resetPasswordToken: { type: String, default: null },
+    resetPasswordExpires: { type: Date, default: null },
   },
   {
     timestamps: true,

@@ -13,7 +13,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@getbrevo/brevo": "^3.0.1",
+    "axios": "^1.19.0",
     "bcryptjs": "^3.0.2",
     "cashfree-pg": "^5.1.0",
     "cloudinary": "^1.41.3",
@@ -26,8 +26,8 @@
     "mongoose": "^8.16.0",
     "multer": "^2.0.2",
     "multer-storage-cloudinary": "^4.0.0",
-    "otp-generator": "^4.0.1",
     "razorpay": "^2.9.6",
+    "resend": "^6.18.1",
     "shortid": "^2.2.17"
   },
   "devDependencies": {
@@ -37,7 +37,6 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/multer": "^2.0.0",
     "@types/node": "^24.0.7",
-    "@types/otp-generator": "^4.0.2",
     "@types/shortid": "^2.2.0",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.8.3"

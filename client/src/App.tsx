@@ -14,6 +14,8 @@ import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import WholesaleInquiry from "./pages/WholesaleInquiry";
@@ -32,6 +34,7 @@ import InquiryList from "./pages/admin/InquiryList";
 import Shipping from "./pages/Shipping";
 import Payment from "./pages/Payment";
 import Profile from "./pages/Profile";
+import OrderDetails from "./pages/OrderDetails";
 
 
 function App() {
@@ -57,12 +60,12 @@ function App() {
           <Route path="terms-of-service" element={<TermsOfService />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
           <Route path="refund-policy" element={<RefundPolicy />} />
+          <Route path="login" element={<Login />} />
+          <Route path="register" element={<Register />} />
+          <Route path="forgot-password" element={<ForgotPassword />} />
+          <Route path="reset-password/:token" element={<ResetPassword />} />
         </Route>
 
-        {/* === GROUP 2: Auth Routes (Standalone) === */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        
         {/* === GROUP 3: Protected User Routes with Main Layout === */}
         <Route
           element={
@@ -77,6 +80,7 @@ function App() {
           <Route path="/payment" element={<Payment />} />
           <Route path="/placeorder" element={<PlaceOrder />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/order/:id" element={<OrderDetails />} />
         </Route>
 
         {/* === GROUP 4: Protected Admin Routes with Admin Layout === */}
@@ -94,6 +98,7 @@ function App() {
           <Route path="product/new" element={<ProductEdit />} />
           <Route path="product/:id/edit" element={<ProductEdit />} />
           <Route path="orders" element={<OrderList />} />
+          <Route path="orders/:id" element={<OrderDetails />} />
           <Route path="users" element={<UserList />} />
           <Route path="inquiries" element={<InquiryList />} />
 

@@ -2,15 +2,6 @@ import { Request, Response } from 'express';
 import asyncHandler from 'express-async-handler';
 import Product, { IReview } from '../models/product.model';
 
-/* PRoduct controllers
-get all products
-get product by id
-create Product review
-create product (admin)
-update product (admin)
-delete product (admin)
-*/
-
 export const getAllProducts = asyncHandler(async (req: Request, res: Response) => {
     const product = await Product.find({});
     res.status(200).json(product);

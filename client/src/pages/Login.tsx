@@ -16,7 +16,7 @@ import { Link, useNavigate } from "react-router-dom";
 import API from "@/api/axiosConfig";
 import { useAppDispatch } from "@/features/store";
 import { Loader2, Eye, EyeOff } from "lucide-react";
-import { getErrorMessage } from "@/lib/utils";
+import { getErrorMessage, isValidEmail } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
 const Login = () => {
@@ -31,6 +31,16 @@ const Login = () => {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+
+    if (!isValidEmail(email)) {
+      toast({
+        variant: "destructive",
+        title: "Invalid Email",
+        description: "Please enter a valid email address.",
+      });
+      return;
+    }
+
     setLoading(true);
 
     try {
@@ -122,7 +132,12 @@ const Login = () => {
               </div>
 
               <div className="flex flex-col space-y-1.5">
-                <Label htmlFor="password">Password</Label>
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="password">Password</Label>
+                  <Link to="/forgot-password" className="text-sm underline text-pink-600">
+                    Forgot password?
+                  </Link>
+                </div>
                 <div className="relative">
                   <Input
                     id="password"

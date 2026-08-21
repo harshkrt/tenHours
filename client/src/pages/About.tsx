@@ -55,7 +55,7 @@ const About = () => {
             <div className="relative">
               <div className="bg-gradient-to-br from-pink-200 to-rose-200 rounded-3xl p-8 shadow-2xl transform -rotate-2 hover:rotate-0 transition-transform duration-500">
                 <img
-                  src="https://images.unsplash.com/photo-1576091160399-11269d39e3a3?q=80&w=800"
+                  src="https://res.cloudinary.com/dp3vqucsa/image/upload/v1786111265/pexels-equalstock-31030910_l8iztm.jpg"
                   alt="A woman working with passion"
                   className="rounded-2xl w-full h-auto shadow-lg"
                 />

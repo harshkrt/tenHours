@@ -13,6 +13,12 @@ export const formatCurrency = (amount: number): string => {
   }).format(amount);
 };
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export const isValidEmail = (email: string): boolean => {
+    return EMAIL_REGEX.test(email.trim());
+};
+
 export const getErrorMessage = (error: unknown): string => {
     let message: string;
 

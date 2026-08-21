@@ -1,11 +1,10 @@
 import express from 'express';
-import { createCashfreeSession, getPaymentStatus } from '../controllers/payment.controller';
+import { createRazorpayOrder, verifyRazorpayPayment } from '../controllers/payment.controller';
 import { authMiddleware } from '../middleware/auth.middleware';
 
 const router = express.Router();
-router.use(authMiddleware);
 
-router.post('/create-session', createCashfreeSession);
-router.get('/status/:orderId', getPaymentStatus);
+router.post('/create-razorpay-order', authMiddleware, createRazorpayOrder);
+router.post('/verify-razorpay-payment', authMiddleware, verifyRazorpayPayment);
 
 export default router;

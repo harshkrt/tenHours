@@ -1,8 +1,8 @@
 import express from 'express';
 import {
-    createOrder,
     getOrderById,
     getMyOrders,
+    getAllOrders,
     updateOrderStatus
 } from '../controllers/order.controller';
 import { authMiddleware, isAdmin } from '../middleware/auth.middleware';
@@ -10,7 +10,7 @@ import { authMiddleware, isAdmin } from '../middleware/auth.middleware';
 const router = express.Router();
 
 router.route('/')
-  .post(authMiddleware, createOrder);
+  .get(authMiddleware, isAdmin, getAllOrders);
 
 router.route('/my-orders')
   .get(authMiddleware, getMyOrders);

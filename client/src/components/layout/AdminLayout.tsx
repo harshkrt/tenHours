@@ -9,7 +9,6 @@ import {
   LayoutDashboard,
   ShoppingBag,
   Users,
-  Tag,
   BarChart3,
   LogOut,
   Inbox
@@ -40,7 +39,6 @@ const AdminLayout = () => {
             <AdminNavLink to="/admin/products" icon={ShoppingBag}>Products</AdminNavLink>
             <AdminNavLink to="/admin/orders" icon={ShoppingBag}>Orders</AdminNavLink>
             <AdminNavLink to="/admin/users" icon={Users}>Users</AdminNavLink>
-            <AdminNavLink to="/admin/coupons" icon={Tag}>Coupons</AdminNavLink>
             <AdminNavLink to="/admin/inquiries" icon={Inbox}>Inquiries</AdminNavLink>
         </nav>
       </aside>

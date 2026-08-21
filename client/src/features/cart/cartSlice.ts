@@ -79,6 +79,18 @@ export const updateCartQuantityDB = createAsyncThunk<CartApiResponse, { productI
     }
 );
 
+export const clearCartDB = createAsyncThunk<CartApiResponse, void>(
+    'cart/clearCartDB',
+    async (_, { rejectWithValue }) => {
+        try {
+            const { data } = await API.delete('/cart');
+            return data;
+        } catch (error) {
+            return rejectWithValue(getErrorMessage(error) || 'Failed to clear cart');
+        }
+    }
+);
+
 export const mergeCartDB = createAsyncThunk<CartApiResponse, CartItem[]>(
     'cart/mergeCartDB',
     async (guestCartItems, { rejectWithValue }) => {
@@ -126,7 +138,7 @@ const cartSlice = createSlice({
 
         .addMatcher(
             (action): action is PayloadAction<CartApiResponse> => 
-                ['cart/addToCartDB/fulfilled', 'cart/removeFromCartDB/fulfilled', 'cart/mergeCartDB/fulfilled', 'cart/updateCartQuantityDB/fulfilled'].includes(action.type),
+                ['cart/addToCartDB/fulfilled', 'cart/removeFromCartDB/fulfilled', 'cart/mergeCartDB/fulfilled', 'cart/updateCartQuantityDB/fulfilled', 'cart/clearCartDB/fulfilled'].includes(action.type),
             (state, action) => {
                 state.status = 'succeeded';
                 state.items = action.payload.items;
